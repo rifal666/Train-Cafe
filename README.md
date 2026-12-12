@@ -19,8 +19,20 @@ The carriage has a fixed end, but the player can keep walking towards it. The ca
 - **Camera** — a follow camera with limits at the edges of the carriage
 - **Coffee service** — customer orders and coffee machine interactions
 
-## Code sample
+## Unity scripts
 
-[CoffeeMaker.cs](Assets/Scripts/CoffeeMaker.cs) tracks coffee and milk, checks the drink when the player serves it, and resets the ingredients after a successful pour. A latte also triggers `LattePrepared()` when a customer order is assigned.
+| Script | Role |
+| --- | --- |
+| [PlayerMovement.cs](Assets/Scripts/PlayerMovement.cs) | Moves the player horizontally and pauses movement during interactions. |
+| [CameraFollow2D.cs](Assets/Scripts/CameraFollow2D.cs) | Smooths horizontal camera movement and keeps it inside the carriage bounds. |
+| [CoffeeInteraction.cs](Assets/Scripts/CoffeeInteraction.cs) | Opens the coffee panel with **E** near the machine and closes it with **Escape**. |
+| [CoffeeMaker.cs](Assets/Scripts/CoffeeMaker.cs) | Checks the ingredients and signals when a latte is ready. |
+| [CustomerOrder.cs](Assets/Scripts/CustomerOrder.cs) | Tracks the order, displays a 60-second countdown and awards 10 coins for delivery. |
 
-This Unity component depends on the project's `CustomerOrder` class. The rest of the Unity project and the playable build are not included here.
+### How an order works
+
+Press **E** near the customer to take a latte order. At the machine, add coffee and milk, then serve the drink. The coffee maker calls `CustomerOrder.LattePrepared()`. Return to the customer and press **E** to collect payment.
+
+The countdown currently stops at zero without cancelling the order.
+
+These scripts use Unity 2D physics, the legacy Input Manager and TextMesh Pro. The Unity scene, Inspector assignments and playable build are not included.
