@@ -19,4 +19,8 @@ The carriage has a fixed end, but the player can keep walking towards it. The ca
 - **Camera** — a follow camera with limits at the edges of the carriage
 - **Coffee service** — customer orders and coffee machine interactions
 
-This is a visual development log. The Unity source and playable build are private.
+## Code sample
+
+[CoffeeMaker.cs](Assets/Scripts/CoffeeMaker.cs) tracks coffee and milk, checks the drink when the player serves it, and resets the ingredients after a successful pour. A latte also triggers `LattePrepared()` when a customer order is assigned.
+
+This Unity component depends on the project's `CustomerOrder` class. The rest of the Unity project and the playable build are not included here.
